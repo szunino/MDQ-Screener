@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mood Disorder Questionnaire (MDQ)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --teal-deep: #1a5c5a;
+      --teal-mid: #2a7a77;
+      --teal-light: #e8f4f3;
+      --teal-glow: #3a9d99;
+      --sand: #f5f0e8;
+      --sand-dark: #e8dfd2;
+      --sand-deeper: #d4c9b8;
+      --warm-white: #faf8f5;
+      --text-primary: #2c2c2c;
+      --text-secondary: #5a5a5a;
+      --text-muted: #8a8a8a;
+      --positive-red: #c2453e;
+      --positive-red-bg: #fef2f1;
+      --negative-green: #2d7a4f;
+      --negative-green-bg: #eef8f2;
+      --border: #e0dbd3;
+      --card-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.03);
+      --card-shadow-hover: 0 2px 6px rgba(0,0,0,0.06), 0 8px 24px rgba(0,0,0,0.05);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --font-serif: 'Source Serif 4', Georgia, serif;
+      --font-sans: 'DM Sans', -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      background: var(--sand);
+      line-height: 1.6;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle paper texture overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .page-wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+
+    /* ─── Header ─── */
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+      animation: fadeUp 0.6s ease-out;
+    }
+
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--teal-light);
+      color: var(--teal-deep);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+
+    .header-badge svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .header h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 700;
+      color: var(--teal-deep);
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .header h1 span {
+      font-weight: 300;
+      color: var(--teal-mid);
+    }
+
+    .header-sub {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* ─── Disclaimer Banner ─── */
+    .disclaimer-banner {
+      background: var(--warm-white);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--teal-mid);
+      border-radius: var(--radius-sm);
+      padding: 16px 20px;
+      margin-bottom: 32px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      animation: fadeUp 0.6s ease-out 0.1s both;
+    }
+
+    .disclaimer-banner strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* ─── Cards ─── */
+    .card {
+      background: var(--warm-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 28px;
+      margin-bottom: 20px;
+      box-shadow: var(--card-shadow);
+      transition: box-shadow 0.3s ease;
+      animation: fadeUp 0.5s ease-out both;
+    }
+
+    .card:hover { box-shadow: var(--card-shadow-hover); }
+
+    .card:nth-child(2) { animation-delay: 0.1s; }
+    .card:nth-child(3) { animation-delay: 0.15s; }
+    .card:nth-child(4) { animation-delay: 0.2s; }
+    .card:nth-child(5) { animation-delay: 0.25s; }
+    .card:nth-child(6) { animation-delay: 0.3s; }
+    .card:nth-child(7) { animation-delay: 0.35s; }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .card-number {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      background: var(--teal-deep);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .card-title {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.45;
+    }
+
+    .card-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--text-secondary);
+      font-size: 0.9em;
+    }
+
+    /* ─── Patient Info ─── */
+    .patient-info {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    .field-group input {
+      width: 100%;
+      padding: 10px 14px;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--sand);
+      color: var(--text-primary);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+
+    .field-group input:focus {
+      border-color: var(--teal-mid);
+      box-shadow: 0 0 0 3px rgba(42, 122, 119, 0.1);
+    }
+
+    /* ─── Symptom List ─── */
+    .symptom-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .symptom-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      transition: background 0.15s;
+      cursor: pointer;
+    }
+
+    .symptom-item:hover { background: var(--teal-light); }
+
+    .symptom-item .item-text {
+      flex: 1;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+      line-height: 1.45;
+    }
+
+    .symptom-item .item-text::before {
+      content: '...';
+      color: var(--text-muted);
+      margin-right: 2px;
+    }
+
+    .yn-toggle {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .yn-toggle input { display: none; }
+
+    .yn-toggle label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 32px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--warm-white);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+      user-select: none;
+    }
+
+    .yn-toggle label:hover {
+      border-color: var(--teal-mid);
+      color: var(--teal-mid);
+    }
+
+    .yn-toggle input:checked + label.yn-yes {
+      background: var(--teal-deep);
+      border-color: var(--teal-deep);
+      color: white;
+    }
+
+    .yn-toggle input:checked + label.yn-no {
+      background: var(--sand-dark);
+      border-color: var(--sand-deeper);
+      color: var(--text-primary);
+    }
+
+    /* ─── Yes/No Question ─── */
+    .yn-question {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .yn-question .yn-toggle label {
+      width: 64px;
+      height: 38px;
+      font-size: 0.85rem;
+      border-radius: var(--radius-sm);
+    }
+
+    /* ─── Radio Group (Q3) ─── */
+    .radio-group {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .radio-option {
+      position: relative;
+    }
+
+    .radio-option input { display: none; }
+
+    .radio-option label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s;
+      background: var(--warm-white);
+    }
+
+    .radio-option label::before {
+      content: '';
+      width: 18px;
+      height: 18px;
+      border: 2px solid var(--border);
+      border-radius: 50%;
+      flex-shrink: 0;
+      transition: all 0.2s;
+    }
+
+    .radio-option label:hover {
+      border-color: var(--teal-mid);
+      background: var(--teal-light);
+    }
+
+    .radio-option input:checked + label {
+      border-color: var(--teal-deep);
+      background: var(--teal-light);
+      color: var(--teal-deep);
+      font-weight: 500;
+    }
+
+    .radio-option input:checked + label::before {
+      border-color: var(--teal-deep);
+      background: var(--teal-deep);
+      box-shadow: inset 0 0 0 3px var(--teal-light);
+    }
+
+    /* ─── Counter Badge ─── */
+    .counter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--sand);
+      border-radius: var(--radius-sm);
+      padding: 10px 16px;
+      margin-top: 16px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .counter-bar .count {
+      font-weight: 700;
+      color: var(--teal-deep);
+      font-size: 1rem;
+      font-family: var(--font-serif);
+    }
+
+    .counter-bar .count.threshold-met {
+      color: var(--positive-red);
+    }
+
+    /* ─── Progress Indicator ─── */
+    .progress-track {
+      width: 100%;
+      height: 3px;
+      background: var(--sand-dark);
+      border-radius: 2px;
+      margin-top: 6px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--teal-mid);
+      border-radius: 2px;
+      transition: width 0.4s ease;
+      width: 0%;
+    }
+
+    /* ─── Submit ─── */
+    .submit-section {
+      text-align: center;
+      margin-top: 12px;
+      animation: fadeUp 0.5s ease-out 0.4s both;
+    }
+
+    .submit-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 40px;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 600;
+      color: white;
+      background: var(--teal-deep);
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: all 0.25s;
+      box-shadow: 0 2px 8px rgba(26,92,90,0.25);
+    }
+
+    .submit-btn:hover {
+      background: var(--teal-mid);
+      box-shadow: 0 4px 16px rgba(26,92,90,0.3);
+      transform: translateY(-1px);
+    }
+
+    .submit-btn:active {
+      transform: translateY(0);
+      box-shadow: 0 1px 4px rgba(26,92,90,0.2);
+    }
+
+    .submit-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* ─── Results Panel ─── */
+    .results-panel {
+      display: none;
+      animation: fadeUp 0.5s ease-out;
+    }
+
+    .results-panel.visible { display: block; }
+
+    .result-card {
+      border-radius: var(--radius);
+      padding: 32px;
+      margin-bottom: 24px;
+      border: 1px solid;
+    }
+
+    .result-card.positive {
+      background: var(--positive-red-bg);
+      border-color: #e8bab8;
+    }
+
+    .result-card.negative {
+      background: var(--negative-green-bg);
+      border-color: #b4d9c5;
+    }
+
+    .result-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .positive .result-icon {
+      background: var(--positive-red);
+      color: white;
+    }
+
+    .negative .result-icon {
+      background: var(--negative-green);
+      color: white;
+    }
+
+    .result-icon svg { width: 24px; height: 24px; }
+
+    .result-title {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .positive .result-title { color: var(--positive-red); }
+    .negative .result-title { color: var(--negative-green); }
+
+    .result-body {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .result-breakdown {
+      background: rgba(255,255,255,0.6);
+      border-radius: var(--radius-sm);
+      padding: 16px 20px;
+      margin-top: 16px;
+    }
+
+    .result-breakdown h4 {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .breakdown-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0;
+      font-size: 0.88rem;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .breakdown-item:last-child { border-bottom: none; }
+
+    .breakdown-item .label { color: var(--text-secondary); }
+
+    .breakdown-item .value {
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .check-icon, .cross-icon { width: 16px; height: 16px; }
+    .check-icon { color: var(--negative-green); }
+    .cross-icon { color: var(--positive-red); }
+
+    .met .value { color: var(--positive-red); }
+    .not-met .value { color: var(--negative-green); }
+
+    .result-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 20px;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--teal-deep);
+      background: var(--warm-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--teal-light);
+      border-color: var(--teal-mid);
+    }
+
+    .btn-secondary svg { width: 16px; height: 16px; }
+
+    /* ─── Footer ─── */
+    .footer {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      animation: fadeUp 0.5s ease-out 0.5s both;
+    }
+
+    .footer p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .footer p + p { margin-top: 8px; }
+
+    /* ─── Animations ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── Print ─── */
+    @media print {
+      body { background: white; }
+      body::before { display: none; }
+      .page-wrapper { padding: 0; max-width: 100%; }
+      .card { box-shadow: none; border: 1px solid #ddd; break-inside: avoid; }
+      .submit-section, .result-actions { display: none; }
+      .results-panel.visible { display: block; }
+      .header-badge { border: 1px solid #ccc; }
+      .yn-toggle label { border: 1px solid #ccc; }
+      .symptom-item:hover { background: none; }
+    }
+
+    /* ─── Mobile ─── */
+    @media (max-width: 600px) {
+      .page-wrapper { padding: 20px 14px 60px; }
+      .card { padding: 20px 16px; }
+      .patient-info { grid-template-columns: 1fr; }
+      .radio-group { grid-template-columns: 1fr; }
+      .symptom-item { padding: 10px 8px; gap: 10px; }
+      .symptom-item .item-text { font-size: 0.86rem; }
+      .yn-toggle label { width: 38px; height: 30px; font-size: 0.72rem; }
+      .result-card { padding: 24px 20px; }
+    }
+
+    /* ─── Validation Highlight ─── */
+    .card.unanswered {
+      border-color: var(--positive-red);
+      box-shadow: 0 0 0 3px rgba(194, 69, 62, 0.1);
+    }
+
+    .card.unanswered .card-number {
+      background: var(--positive-red);
+      animation: pulse 1s ease-in-out;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+    }
+
+    /* ─── Skip to results link ─── */
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      background: var(--teal-deep);
+      color: white;
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      z-index: 100;
+      transition: top 0.2s;
+    }
+
+    .skip-link:focus { top: 10px; }
+  </style>
+</head>
+<body>
+  <a href="#results" class="skip-link">Skip to results</a>
+
+  <div class="page-wrapper">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 12h6M12 9v6"/><circle cx="12" cy="12" r="10"/></svg>
+        Screening Instrument
+      </div>
+      <h1>Mood Disorder<br>Questionnaire <span>(MDQ)</span></h1>
+      <p class="header-sub">Please answer each question to the best of your ability. This takes approximately 5 minutes.</p>
+    </header>
+
+    <!-- Disclaimer -->
+    <div class="disclaimer-banner">
+      <strong>Important:</strong> This questionnaire is a screening tool only and is not a substitute for a full medical evaluation. An accurate diagnosis can only be made through a personal evaluation by your doctor.
+    </div>
+
+    <form id="mdq-form" novalidate>
+      <!-- Patient Info -->
+      <div class="card" style="animation-delay: 0.05s">
+        <div class="patient-info">
+          <div class="field-group">
+            <label for="patient-name">Name</label>
+            <input type="text" id="patient-name" placeholder="Patient name" autocomplete="name">
+          </div>
+          <div class="field-group">
+            <label for="patient-date">Date</label>
+            <input type="date" id="patient-date">
+          </div>
+        </div>
+      </div>
+
+      <!-- Question 1: 13 symptom items -->
+      <div class="card" id="card-q1">
+        <div class="card-header">
+          <div class="card-number">1</div>
+          <div class="card-title">Has there ever been a period of time when you were not your usual self and&hellip;</div>
+        </div>
+
+        <ul class="symptom-list" id="symptom-list">
+          <li class="symptom-item" data-q="q1a">
+            <span class="item-text">you felt so good or so hyper that other people thought you were not your normal self, or you were so hyper that you got into trouble?</span>
+            <div class="yn-toggle">
+              <input type="radio" name="q1a" id="q1a-y" value="yes"><label for="q1a-y" class="yn-yes">Yes</label>
+              <input type="radio" name="q1a" id="q1a-n" value="no"><label for="q1a-n" class="yn-no">No</label>
+            </div>
+          </li>
+          <li class="symptom-item" data-q="q1b">
+            <span class="item-text">you were so irritable that you shouted at people or started fights or arguments?</span>
+            <div class="yn-toggle">
+              <input type="radio" name="q1b" id="q1b-y" value="yes"><label for="q1b-y" class="yn-yes">Yes</label>
+              <input type="radio" name="q1b" id="q1b-n" value="no"><label for="q1b-n" class="yn-no">No</label>
+            </div>
+          </li>
+          <li class="symptom-item" data-q="q1c">
+            <span class="item-text">you felt much more self-confident than usual?</span>
+            <div class="yn-toggle">
+              <input type="radio" name="q1c" id="q1c-y" value="yes"><label for="q1c-y" class="yn-yes">Yes</label>
+              <input type="radio" name="q1c" id="q1c-n" value="no"><label for="q1c-n" class="yn-no">No</label>
+            </div>
+          </li>
+          <li class="symptom-item" data-q="q1d">
+            <span class="item-text">you got much less sleep than usual and found you didn't really miss it?</span>
+            <div class="yn-toggle">
+              <input type="radio" name="q1d" id="q1d-y" value="yes"><label for="q1d-y" class="yn-yes">Yes</label>
+              <input type="radio" name="q1d" id="q1d-n" value="no"><label for="q1d-n" class="yn-no">No</label>
+            </div>
+          </li>
+          <li class="symptom-item" data-q="q1e">
+            <span class="item-text">you were much more talkative or spoke much faster than usual?</span>
+            <div class="yn-toggle">
+              <input type="radio" name="q1e" id="q1e-y" value="yes"><label for="q1e-y" class="yn-yes">Yes</label>
+              <input type="radio" name="q1e" id="q1e-n" value="no"><label for="q1e-n" class="yn-no">No</label>
+            </div>
+          </li>
+          <li class="symptom-item" data-q="q1f">
+            <span class="item-text">thoughts raced through your head or you couldn't slow your mind down?</span>
+            <div class="yn-toggle">
+              <input type="radio" name="q1f" id="q1f-y" value="yes"><label for="q1f-y" class="yn-yes">Yes</label>
+              <input type="radio" name="q1f" id="q1f-n" value="no"><label for="q1f-n" class="yn-no">No</label>
+            </div>
+          </li>
+          <li class="symptom-item" data-q="q1g">
+            <span class="item-text">you were so easily distracted by things around you that you had trouble concentrating or staying on track?</span>
+            <div class="yn-toggle">
+              <input type="radio" name="q1g" id="q1g-y" value="yes"><label for="q1g-y" class="yn-yes">Yes</label>
+              <input type="radio" name="q1g" id="q1g-n" value="no"><label for="q1g-n" class="yn-no">No</label>
+            </div>
+          </li>
+          <li class="symptom-item" data-q="q1h">
+            <span class="item-text">you had much more energy than usual?</span>
+            <div class="yn-toggle">
+              <input type="radio" name="q1h" id="q1h-y" value="yes"><label for="q1h-y" class="yn-yes">Yes</label>
+              <input type="radio" name="q1h" id="q1h-n" value="no"><label for="q1h-n" class="yn-no">No</label>
+            </div>
+          </li>
+          <li class="symptom-item" data-q="q1i">
+            <span class="item-text">you were much more active or did many more things than usual?</span>
+            <div class="yn-toggle">
+              <input type="radio" name="q1i" id="q1i-y" value="yes"><label for="q1i-y" class="yn-yes">Yes</label>
+              <input type="radio" name="q1i" id="q1i-n" value="no"><label for="q1i-n" class="yn-no">No</label>
+            </div>
+          </li>
+          <li class="symptom-item" data-q="q1j">
+            <span class="item-text">you were much more social or outgoing than usual; for example, you telephoned friends in the middle of the night?</span>
+            <div class="yn-toggle">
+              <input type="radio" name="q1j" id="q1j-y" value="yes"><label for="q1j-y" class="yn-yes">Yes</label>
+              <input type="radio" name="q1j" id="q1j-n" value="no"><label for="q1j-n" class="yn-no">No</label>
+            </div>
+          </li>
+          <li class="symptom-item" data-q="q1k">
+            <span class="item-text">you were much more interested in sex than usual?</span>
+            <div class="yn-toggle">
+              <input type="radio" name="q1k" id="q1k-y" value="yes"><label for="q1k-y" class="yn-yes">Yes</label>
+              <input type="radio" name="q1k" id="q1k-n" value="no"><label for="q1k-n" class="yn-no">No</label>
+            </div>
+          </li>
+          <li class="symptom-item" data-q="q1l">
+            <span class="item-text">you did things that were unusual for you or that other people might have thought were excessive, foolish, or risky?</span>
+            <div class="yn-toggle">
+              <input type="radio" name="q1l" id="q1l-y" value="yes"><label for="q1l-y" class="yn-yes">Yes</label>
+              <input type="radio" name="q1l" id="q1l-n" value="no"><label for="q1l-n" class="yn-no">No</label>
+            </div>
+          </li>
+          <li class="symptom-item" data-q="q1m">
+            <span class="item-text">spending money got you or your family into trouble?</span>
+            <div class="yn-toggle">
+              <input type="radio" name="q1m" id="q1m-y" value="yes"><label for="q1m-y" class="yn-yes">Yes</label>
+              <input type="radio" name="q1m" id="q1m-n" value="no"><label for="q1m-n" class="yn-no">No</label>
+            </div>
+          </li>
+        </ul>
+
+        <div class="counter-bar">
+          <span>Symptoms endorsed</span>
+          <div>
+            <span class="count" id="yes-count">0</span><span style="color:var(--text-muted)"> / 13</span>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- Question 2 -->
+      <div class="card" id="card-q2">
+        <div class="card-header">
+          <div class="card-number">2</div>
+          <div class="card-title">If you checked YES to more than one of the above, have several of these ever happened during the same period of time? <em>Please check one response only.</em></div>
+        </div>
+        <div class="yn-question">
+          <div class="yn-toggle">
+            <input type="radio" name="q2" id="q2-y" value="yes"><label for="q2-y" class="yn-yes">Yes</label>
+            <input type="radio" name="q2" id="q2-n" value="no"><label for="q2-n" class="yn-no">No</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question 3 -->
+      <div class="card" id="card-q3">
+        <div class="card-header">
+          <div class="card-number">3</div>
+          <div class="card-title">How much of a problem did any of these cause you &mdash; like being able to work; having family, money, or legal troubles; getting into arguments or fights? <em>Please check one response only.</em></div>
+        </div>
+        <div class="radio-group">
+          <div class="radio-option">
+            <input type="radio" name="q3" id="q3-none" value="none">
+            <label for="q3-none">No problem</label>
+          </div>
+          <div class="radio-option">
+            <input type="radio" name="q3" id="q3-minor" value="minor">
+            <label for="q3-minor">Minor problem</label>
+          </div>
+          <div class="radio-option">
+            <input type="radio" name="q3" id="q3-moderate" value="moderate">
+            <label for="q3-moderate">Moderate problem</label>
+          </div>
+          <div class="radio-option">
+            <input type="radio" name="q3" id="q3-serious" value="serious">
+            <label for="q3-serious">Serious problem</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question 4 -->
+      <div class="card" id="card-q4">
+        <div class="card-header">
+          <div class="card-number">4</div>
+          <div class="card-title">Have any of your blood relatives (i.e., children, siblings, parents, grandparents, aunts, uncles) had manic-depressive illness or bipolar disorder?</div>
+        </div>
+        <div class="yn-question">
+          <div class="yn-toggle">
+            <input type="radio" name="q4" id="q4-y" value="yes"><label for="q4-y" class="yn-yes">Yes</label>
+            <input type="radio" name="q4" id="q4-n" value="no"><label for="q4-n" class="yn-no">No</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question 5 -->
+      <div class="card" id="card-q5">
+        <div class="card-header">
+          <div class="card-number">5</div>
+          <div class="card-title">Has a health professional ever told you that you have manic-depressive illness or bipolar disorder?</div>
+        </div>
+        <div class="yn-question">
+          <div class="yn-toggle">
+            <input type="radio" name="q5" id="q5-y" value="yes"><label for="q5-y" class="yn-yes">Yes</label>
+            <input type="radio" name="q5" id="q5-n" value="no"><label for="q5-n" class="yn-no">No</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Submit -->
+      <div class="submit-section" id="submit-section">
+        <button type="submit" class="submit-btn">
+          Score Questionnaire
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </form>
+
+    <!-- Results -->
+    <div class="results-panel" id="results" role="region" aria-live="polite">
+      <div class="result-card" id="result-card">
+        <div class="result-icon" id="result-icon"></div>
+        <h2 class="result-title" id="result-title"></h2>
+        <p class="result-body" id="result-body"></p>
+
+        <div class="result-breakdown">
+          <h4>Scoring Breakdown</h4>
+          <div class="breakdown-item" id="bd-q1">
+            <span class="label">Symptom count (Q1)</span>
+            <span class="value" id="bd-q1-val"></span>
+          </div>
+          <div class="breakdown-item" id="bd-q2">
+            <span class="label">Co-occurrence (Q2)</span>
+            <span class="value" id="bd-q2-val"></span>
+          </div>
+          <div class="breakdown-item" id="bd-q3">
+            <span class="label">Functional impact (Q3)</span>
+            <span class="value" id="bd-q3-val"></span>
+          </div>
+          <div class="breakdown-item" id="bd-q4">
+            <span class="label">Family history (Q4)</span>
+            <span class="value" id="bd-q4-val"></span>
+          </div>
+          <div class="breakdown-item" id="bd-q5">
+            <span class="label">Prior diagnosis (Q5)</span>
+            <span class="value" id="bd-q5-val"></span>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button class="btn-secondary" onclick="window.print()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
+            Print Results
+          </button>
+          <button class="btn-secondary" onclick="resetForm()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15"/></svg>
+            Start Over
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Adapted from Hirschfeld R, Williams J, Spitzer RL, et al. Development and validation of a screening instrument for bipolar spectrum disorder: the Mood Disorder Questionnaire. <em>Am J Psychiatry.</em> 2000;157:1873&ndash;1875.</p>
+      <p>This instrument is designed for screening purposes only and is not to be used as a diagnostic tool.</p>
+    </footer>
+  </div>
+
+  <script>
+    const Q1_NAMES = ['q1a','q1b','q1c','q1d','q1e','q1f','q1g','q1h','q1i','q1j','q1k','q1l','q1m'];
+
+    // Set today's date as default
+    document.getElementById('patient-date').valueAsDate = new Date();
+
+    // Click anywhere on symptom row to toggle
+    document.querySelectorAll('.symptom-item').forEach(item => {
+      item.addEventListener('click', (e) => {
+        if (e.target.closest('.yn-toggle')) return;
+        const name = item.dataset.q;
+        const yesRadio = document.querySelector(`input[name="${name}"][value="yes"]`);
+        const noRadio = document.querySelector(`input[name="${name}"][value="no"]`);
+        if (!yesRadio.checked && !noRadio.checked) {
+          yesRadio.checked = true;
+        } else if (yesRadio.checked) {
+          noRadio.checked = true;
+        } else {
+          yesRadio.checked = true;
+        }
+        updateCounter();
+      });
+    });
+
+    // Update counter on any Q1 change
+    document.querySelectorAll('.symptom-list input[type="radio"]').forEach(r => {
+      r.addEventListener('change', updateCounter);
+    });
+
+    function updateCounter() {
+      let yesCount = 0;
+      Q1_NAMES.forEach(name => {
+        const val = document.querySelector(`input[name="${name}"]:checked`);
+        if (val && val.value === 'yes') yesCount++;
+      });
+      const countEl = document.getElementById('yes-count');
+      countEl.textContent = yesCount;
+      countEl.classList.toggle('threshold-met', yesCount >= 7);
+      document.getElementById('progress-fill').style.width = `${(yesCount / 13) * 100}%`;
+    }
+
+    // Form submission
+    document.getElementById('mdq-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      // Clear previous validation
+      document.querySelectorAll('.card.unanswered').forEach(c => c.classList.remove('unanswered'));
+
+      // Check all Q1 items answered
+      let allQ1Answered = true;
+      Q1_NAMES.forEach(name => {
+        if (!document.querySelector(`input[name="${name}"]:checked`)) allQ1Answered = false;
+      });
+
+      const q2 = document.querySelector('input[name="q2"]:checked');
+      const q3 = document.querySelector('input[name="q3"]:checked');
+      const q4 = document.querySelector('input[name="q4"]:checked');
+      const q5 = document.querySelector('input[name="q5"]:checked');
+
+      // Validate
+      let firstMissing = null;
+      if (!allQ1Answered) { document.getElementById('card-q1').classList.add('unanswered'); firstMissing = firstMissing || 'card-q1'; }
+      if (!q2) { document.getElementById('card-q2').classList.add('unanswered'); firstMissing = firstMissing || 'card-q2'; }
+      if (!q3) { document.getElementById('card-q3').classList.add('unanswered'); firstMissing = firstMissing || 'card-q3'; }
+      if (!q4) { document.getElementById('card-q4').classList.add('unanswered'); firstMissing = firstMissing || 'card-q4'; }
+      if (!q5) { document.getElementById('card-q5').classList.add('unanswered'); firstMissing = firstMissing || 'card-q5'; }
+
+      if (firstMissing) {
+        document.getElementById(firstMissing).scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      // Score
+      let yesCount = 0;
+      Q1_NAMES.forEach(name => {
+        if (document.querySelector(`input[name="${name}"]:checked`).value === 'yes') yesCount++;
+      });
+
+      const q2Yes = q2.value === 'yes';
+      const q3Val = q3.value;
+      const q3Positive = q3Val === 'moderate' || q3Val === 'serious';
+      const q4Yes = q4.value === 'yes';
+      const q5Yes = q5.value === 'yes';
+
+      const criterionA = yesCount >= 7;
+      const criterionB = q2Yes;
+      const criterionC = q3Positive;
+      const isPositive = criterionA && criterionB && criterionC;
+
+      // Display results
+      const panel = document.getElementById('results');
+      const card = document.getElementById('result-card');
+
+      card.className = 'result-card ' + (isPositive ? 'positive' : 'negative');
+
+      const checkSvg = '<svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>';
+      const crossSvg = '<svg class="cross-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>';
+
+      document.getElementById('result-icon').innerHTML = isPositive
+        ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>'
+        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg>';
+
+      document.getElementById('result-title').textContent = isPositive
+        ? 'Positive Screen'
+        : 'Negative Screen';
+
+      document.getElementById('result-body').textContent = isPositive
+        ? 'This result suggests that further medical assessment for bipolar disorder is warranted. Please discuss these results with a qualified healthcare professional for a thorough clinical evaluation.'
+        : 'This result does not indicate a need for further bipolar disorder assessment based on the MDQ screening criteria. However, if you have concerns about your mood or mental health, please consult with a healthcare professional.';
+
+      // Breakdown
+      const q1Met = criterionA;
+      document.getElementById('bd-q1').className = 'breakdown-item ' + (q1Met ? 'met' : 'not-met');
+      document.getElementById('bd-q1-val').innerHTML = `${yesCount} of 13 ${q1Met ? '(≥ 7)' : '(< 7)'} ${q1Met ? checkSvg : crossSvg}`;
+
+      document.getElementById('bd-q2').className = 'breakdown-item ' + (criterionB ? 'met' : 'not-met');
+      document.getElementById('bd-q2-val').innerHTML = `${q2Yes ? 'Yes' : 'No'} ${criterionB ? checkSvg : crossSvg}`;
+
+      document.getElementById('bd-q3').className = 'breakdown-item ' + (criterionC ? 'met' : 'not-met');
+      const q3Labels = { none: 'No problem', minor: 'Minor', moderate: 'Moderate', serious: 'Serious' };
+      document.getElementById('bd-q3-val').innerHTML = `${q3Labels[q3Val]} ${criterionC ? checkSvg : crossSvg}`;
+
+      document.getElementById('bd-q4').className = 'breakdown-item';
+      document.getElementById('bd-q4-val').innerHTML = q4Yes ? 'Yes' : 'No';
+
+      document.getElementById('bd-q5').className = 'breakdown-item';
+      document.getElementById('bd-q5-val').innerHTML = q5Yes ? 'Yes' : 'No';
+
+      panel.classList.add('visible');
+      panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    function resetForm() {
+      document.getElementById('mdq-form').reset();
+      document.getElementById('patient-date').valueAsDate = new Date();
+      document.getElementById('results').classList.remove('visible');
+      document.querySelectorAll('.card.unanswered').forEach(c => c.classList.remove('unanswered'));
+      updateCounter();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
