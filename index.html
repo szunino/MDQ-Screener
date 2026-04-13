@@ -189,41 +189,6 @@
       font-size: 0.9em;
     }
 
-    /* ─── Patient Info ─── */
-    .patient-info {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-
-    .field-group label {
-      display: block;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 6px;
-    }
-
-    .field-group input {
-      width: 100%;
-      padding: 10px 14px;
-      font-family: var(--font-sans);
-      font-size: 0.95rem;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      background: var(--sand);
-      color: var(--text-primary);
-      transition: border-color 0.2s, box-shadow 0.2s;
-      outline: none;
-    }
-
-    .field-group input:focus {
-      border-color: var(--teal-mid);
-      box-shadow: 0 0 0 3px rgba(42, 122, 119, 0.1);
-    }
-
     /* ─── Symptom List ─── */
     .symptom-list {
       list-style: none;
@@ -633,8 +598,7 @@
     @media (max-width: 600px) {
       .page-wrapper { padding: 20px 14px 60px; }
       .card { padding: 20px 16px; }
-      .patient-info { grid-template-columns: 1fr; }
-      .radio-group { grid-template-columns: 1fr; }
+.radio-group { grid-template-columns: 1fr; }
       .symptom-item { padding: 10px 8px; gap: 10px; }
       .symptom-item .item-text { font-size: 0.86rem; }
       .yn-toggle label { width: 38px; height: 30px; font-size: 0.72rem; }
@@ -694,21 +658,7 @@
     </div>
 
     <form id="mdq-form" novalidate>
-      <!-- Patient Info -->
-      <div class="card" style="animation-delay: 0.05s">
-        <div class="patient-info">
-          <div class="field-group">
-            <label for="patient-name">Name</label>
-            <input type="text" id="patient-name" placeholder="Patient name" autocomplete="name">
-          </div>
-          <div class="field-group">
-            <label for="patient-date">Date</label>
-            <input type="date" id="patient-date">
-          </div>
-        </div>
-      </div>
-
-      <!-- Question 1: 13 symptom items -->
+        <!-- Question 1: 13 symptom items -->
       <div class="card" id="card-q1">
         <div class="card-header">
           <div class="card-number">1</div>
@@ -929,6 +879,10 @@
         </div>
 
         <div class="result-actions">
+          <button class="btn-secondary" id="copy-btn" onclick="copyResults()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+            <span id="copy-btn-text">Copy Results</span>
+          </button>
           <button class="btn-secondary" onclick="window.print()">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
             Print Results
@@ -950,9 +904,6 @@
 
   <script>
     const Q1_NAMES = ['q1a','q1b','q1c','q1d','q1e','q1f','q1g','q1h','q1i','q1j','q1k','q1l','q1m'];
-
-    // Set today's date as default
-    document.getElementById('patient-date').valueAsDate = new Date();
 
     // Click anywhere on symptom row to toggle
     document.querySelectorAll('.symptom-item').forEach(item => {
@@ -1080,9 +1031,40 @@
       panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 
+    function copyResults() {
+      const title = document.getElementById('result-title').textContent;
+      const body = document.getElementById('result-body').textContent;
+
+      const q1Val = document.getElementById('bd-q1-val').textContent.trim();
+      const q2Val = document.getElementById('bd-q2-val').textContent.trim();
+      const q3Val = document.getElementById('bd-q3-val').textContent.trim();
+      const q4Val = document.getElementById('bd-q4-val').textContent.trim();
+      const q5Val = document.getElementById('bd-q5-val').textContent.trim();
+
+      const text = [
+        `MDQ Screening Result: ${title}`,
+        '',
+        body,
+        '',
+        'Scoring Breakdown:',
+        `  Symptom count (Q1): ${q1Val}`,
+        `  Co-occurrence (Q2): ${q2Val}`,
+        `  Functional impact (Q3): ${q3Val}`,
+        `  Family history (Q4): ${q4Val}`,
+        `  Prior diagnosis (Q5): ${q5Val}`,
+        '',
+        'Note: This is a screening tool only, not a diagnosis.',
+      ].join('\n');
+
+      navigator.clipboard.writeText(text).then(() => {
+        const btnText = document.getElementById('copy-btn-text');
+        btnText.textContent = 'Copied!';
+        setTimeout(() => { btnText.textContent = 'Copy Results'; }, 2000);
+      });
+    }
+
     function resetForm() {
       document.getElementById('mdq-form').reset();
-      document.getElementById('patient-date').valueAsDate = new Date();
       document.getElementById('results').classList.remove('visible');
       document.querySelectorAll('.card.unanswered').forEach(c => c.classList.remove('unanswered'));
       updateCounter();
